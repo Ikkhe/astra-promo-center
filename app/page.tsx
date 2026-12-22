@@ -121,14 +121,23 @@ export default function Dashboard() {
           bast_date: String(
             item.bast_date ?? item.tanggal_bast ?? ""
           ).slice(0, 10),
+
           claim_date:
-            item.claim_date ??
-            item.tanggal_klaim ??
-            null,
+            item.claim_date == null &&
+            item.tanggal_klaim == null
+              ? null
+              : String(
+                  item.claim_date ?? item.tanggal_klaim
+                ),
+
           claim_result:
-            item.claim_result ??
-            item.hasil_klaim ??
-            null,
+            item.claim_result == null &&
+            item.hasil_klaim == null
+              ? null
+              : String(
+                  item.claim_result ?? item.hasil_klaim
+                ),
+
           promo_deadline: String(
             item.promo_deadline ??
               item.batas_klaim ??
